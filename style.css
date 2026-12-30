@@ -1,0 +1,63 @@
+:root {
+  --neon: #7dffb0;
+  --gold: #ffd27a;
+  --warm: #fff3d6;
+  --ice: #dff2ff;
+  --night: #030814;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: var(--night); color: var(--ice);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 1.6s ease; }
+
+/* Виньетка: края и низ уходят в темноту, взгляд идёт на ёлку */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(rgb(3 8 20 / .85), transparent 22%, transparent 74%, rgb(3 8 20 / .75)),
+    radial-gradient(ellipse 65% 70% at 50% 52%, transparent 45%, rgb(3 8 20 / .8) 100%);
+}
+
+/* ---- Поздравление ---- */
+#greeting {
+  position: fixed; z-index: 2; left: 0; right: 0; top: max(3.5vh, env(safe-area-inset-top)); margin: 0; padding: 0 1rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .1em .65em;
+  font-weight: 400; font-size: clamp(1.5rem, 5.4vw, 3.6rem); letter-spacing: .09em; line-height: 1.15;
+  text-align: center; color: var(--warm); pointer-events: none;
+}
+.word { white-space: nowrap; }
+.ch { display: inline-block; opacity: 0; transition: opacity .4s; }
+.ch.on { opacity: 1; color: var(--neon); text-shadow: 0 0 10px var(--neon); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ch.set { opacity: 1; color: var(--warm); font-family: inherit;
+  text-shadow: 0 2px 3px #000, 0 0 10px rgb(255 210 122 / .85), 0 0 32px rgb(255 160 60 / .5); }
+
+/* ---- Кнопки ---- */
+.btn, .tools button {
+  font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; cursor: pointer;
+  color: var(--warm); background: rgb(3 8 20 / .82); border: 1px solid rgb(255 210 122 / .55);
+  border-radius: 999px; padding: .7em 1.5em; font-size: .95rem; transition: background .25s, box-shadow .25s;
+}
+.btn:hover, .tools button:hover { background: rgb(60 42 14 / .9); box-shadow: 0 0 20px rgb(255 190 80 / .4); }
+.btn.ghost, .tools button { border-color: rgb(255 210 122 / .28); }
+.btn[hidden], .tools button[hidden] { display: none; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.tools { position: fixed; z-index: 2; right: max(.8rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); display: flex; gap: .5rem; }
+.tools button { padding: .45em 1em; font-size: .8rem; }
+.nojs { position: fixed; z-index: 2; inset: 40% 1rem auto; text-align: center; color: var(--neon); }
+
+/* ---- Стартовый экран ---- */
+#start { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem; transition: opacity .9s ease;
+  background: radial-gradient(circle at 50% 45%, #0b2030, var(--night) 65%); }
+#start.gone { opacity: 0; pointer-events: none; }
+.boot { margin: 0; padding: 0 1rem; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--neon); font-size: clamp(1rem, 4vw, 1.6rem); letter-spacing: .08em; text-shadow: 0 0 12px rgb(125 255 176 / .5); }
+.cursor { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
